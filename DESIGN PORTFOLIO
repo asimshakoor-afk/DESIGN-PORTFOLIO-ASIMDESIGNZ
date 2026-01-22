@@ -1,0 +1,72 @@
+import { Button } from "@/components/ui/button";
+import { Download, Award, Users, Coffee } from "lucide-react";
+
+const About = () => {
+  const stats = [
+    { icon: Award, value: "15+", label: "Awards Won" },
+    { icon: Users, value: "120+", label: "Happy Clients" },
+    { icon: Coffee, value: "500+", label: "Cups of Coffee" },
+  ];
+
+  return (
+    <section id="about" className="py-20 bg-card">
+      <div className="container mx-auto px-4">
+        <div className="grid lg:grid-cols-2 gap-12 items-center">
+          <div className="relative">
+            <div className="aspect-[4/5] rounded-2xl overflow-hidden bg-primary/10 flex items-center justify-center">
+              <div className="text-center p-8">
+                <div className="w-32 h-32 mx-auto rounded-full bg-primary/20 flex items-center justify-center mb-6">
+                  <span className="text-5xl font-serif font-bold text-primary">M</span>
+                </div>
+                <h3 className="text-2xl font-serif font-bold text-card-foreground mb-2">Mark Anderson</h3>
+                <p className="text-muted-foreground">Creative Director & Designer</p>
+              </div>
+            </div>
+            <div className="absolute -bottom-6 -right-6 w-48 h-48 bg-primary rounded-2xl -z-10" />
+          </div>
+
+          <div>
+            <p className="text-primary font-medium mb-2">About Me</p>
+            <h2 className="text-3xl md:text-4xl font-serif font-bold text-card-foreground mb-6">
+              Passionate About Creating
+              <br />
+              <span className="text-primary">Meaningful Brands</span>
+            </h2>
+
+            <p className="text-muted-foreground mb-6 leading-relaxed">
+              With over 8 years of experience in the design industry, I've had the
+              privilege of working with startups, established businesses, and
+              everything in between. My approach combines strategic thinking with
+              creative execution to deliver brands that not only look stunning but
+              also drive real business results.
+            </p>
+
+            <p className="text-muted-foreground mb-8 leading-relaxed">
+              I believe that great design starts with understanding your unique
+              story, goals, and the people you want to reach. Every project is an
+              opportunity to create something meaningful that resonates with your
+              audience and sets you apart from the competition.
+            </p>
+
+            <div className="grid grid-cols-3 gap-6 mb-8">
+              {stats.map((stat, index) => (
+                <div key={index} className="text-center">
+                  <stat.icon className="h-8 w-8 text-primary mx-auto mb-2" />
+                  <p className="text-2xl font-bold text-card-foreground">{stat.value}</p>
+                  <p className="text-sm text-muted-foreground">{stat.label}</p>
+                </div>
+              ))}
+            </div>
+
+            <Button className="group">
+              <Download className="mr-2 h-4 w-4" />
+              Download Resume
+            </Button>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default About;
